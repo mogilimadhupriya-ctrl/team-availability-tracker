@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+</head>
+<body>
+
+<h1>Team Availability Tracker</h1>
+
+<table border="1">
+
+<tr>
+    <th>Name</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for user in users %}
+<tr>
+
+<td>{{ user[1] }}</td>
+
+<td>
+{% if user[2] == 1 %}
+Available
+{% else %}
+Not Available
+{% endif %}
+</td>
+
+<td>
+<a href="/toggle/{{ user[0] }}">
+<button>Toggle</button>
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
